@@ -1468,4 +1468,46 @@ if(location.protocol!=='https:')out.push('Note: this page is not on https, so th
 done('1');alert(out.join('\n'))};
 go.onclick=window.hubPerms;no.onclick=()=>done('skip');if(localStorage.getItem('opsec_perm_done'))bar.style.display='none';
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})})();
-</script></body></html>
+</script></body></html><!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>My Custom Hub</title>
+</head>
+<body>
+
+  <h1>My Offline Hub</h1>
+
+  <input type="text" id="searchInput" placeholder="Search offline guides..." />
+  <div id="results"></div>
+
+  <script>
+    const offlineDatabase = [
+      { title: "Password Security", content: "Use a password manager and 2FA." },
+      { title: "VPN Setup", content: "Route traffic through an encrypted tunnel." },
+      { title: "Device Encryption", content: "Enable full-disk encryption on Android and PC." }
+    ];
+
+    const searchInput = document.getElementById('searchInput');
+    const resultsDiv = document.getElementById('results');
+
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.toLowerCase();
+      resultsDiv.innerHTML = '';
+
+      if (!query) return;
+
+      const matches = offlineDatabase.filter(item =>
+        item.title.toLowerCase().includes(query) ||
+        item.content.toLowerCase().includes(query)
+      );
+
+      matches.forEach(match => {
+        resultsDiv.innerHTML += `<div><h3>${match.title}</h3><p>${match.content}</p></div>`;
+      });
+    });
+  </script>
+
+</body>
+</html>
+
